@@ -1,0 +1,36 @@
+# Script de Ejecución para VRPTW
+# Propósito: Cargar modelo, datos y dar instrucciones de salida estructurada
+
+model vrptw.mod;
+data vrptw.dat;
+
+option solver gurobi;
+# Aumentamos el límite de tiempo a 300 segundos para buscar mejor solución
+option gurobi_options 'timelimit=300 mipgap=0.01';
+
+solve;
+
+printf "\n--- RESULTS ---\n";
+printf "Objective: %.4f\n", TotalDistance;
+
+# Generar listado de arcos activos para reconstrucción de rutas
+printf "\n--- ACTIVE ARCS ---\n";
+for {i in NODES, j in NODES: i <> j} {
+    if x[i,j] > 0.5 then {
+        printf "Arc: %d -> %d\n", i, j;
+    }
+}
+
+# Tiempos de llegada
+printf "\n--- ARRIVAL TIMES ---\n";
+for {i in NODES} {
+    printf "Time[%d]: %.2f\n", i, t[i];
+}
+
+# Cargas
+printf "\n--- LOADS ---\n";
+for {i in NODES} {
+    printf "Load[%d]: %.2f\n", i, u[i];
+}
+
+printf "\n--- END ---\n";

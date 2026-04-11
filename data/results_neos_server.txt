@@ -1,0 +1,44 @@
+*************************************************************
+
+   NEOS Server Version 6.0
+   Job#     : 18670281
+   Password : LOAKhNJF
+   User     : Seermebe
+   Solver   : lp:Gurobi:AMPL
+   Start    : 2026-04-07 23:45:35
+   End      : 2026-04-07 23:45:38
+   Host     : prod-sub-1.neos-server.org
+
+   Disclaimer:
+
+   This information is provided without any express or
+   implied warranty. In particular, there is no warranty
+   of any kind concerning the fitness of this
+   information for any particular purpose.
+
+   Announcements:
+*************************************************************
+You are using the solver gurobi_ampl.
+Checking ampl.mod for gurobi_options...
+Executing AMPL.
+processing data.
+processing commands.
+Executing on prod-exec-1.neos-server.org
+
+Presolve eliminates 15012 constraints and 5705 variables.
+Adjusted problem:
+4698 variables:
+        4498 binary variables
+        200 linear variables
+5595 constraints, all linear; 25298 nonzeros
+        190 equality constraints
+        5405 inequality constraints
+1 linear objective; 4498 nonzeros.
+
+Setting $presolve_inteps >= 1.4e-06 could change presolve results.
+
+Gurobi 13.0.0:   tech:threads = 4
+Gurobi 13.0.0: optimal solution; objective 828.9368669
+330 simplex iterations
+1 branching node
+absmipgap=0.0660136, relmipgap=7.96364e-05

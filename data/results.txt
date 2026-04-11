@@ -1,0 +1,164 @@
+============================================================
+  VERSION OPENROUTESERVICE (ORS) - PREMIUM DASHBOARD
+============================================================
+[INFO] Datos cargados exitosamente: 17 registros.
+[INFO] Depósito identificado: TUNJA
+[INFO] Clientes a atender: 16
+[CACHE] Reutilizando matriz ORS guardada (17 nodos).
+[INFO] Matriz construida usando: OpenRouteService (Carretera)
+
+--- ESCENARIO 1.a (Capacidad: 15) ---
+
+Mejores 15 ahorros calculados:
+  #  Par de Nodos            Ahorro (S_ij)
+---  ----------------------  ---------------
+  1  BOAVITA_1 - BOAVITA_2   363.12 km
+  2  BRICEÑO - BUENAVISTA    181.12 km
+  3  BUENAVISTA - CALDAS     174.31 km
+  4  BRICEÑO - CALDAS        163.72 km
+  5  ALMEIDA - CAMPOHERMOSO  161.64 km
+  6  BERBEO - CAMPOHERMOSO   160.89 km
+  7  BELEN - BOAVITA_1       160.55 km
+  8  BELEN - BOAVITA_2       160.55 km
+  9  BETEITIVA - BUSBANZA    160.03 km
+ 10  BETEITIVA - BOAVITA_1   157.65 km
+ 11  BETEITIVA - BOAVITA_2   157.65 km
+ 12  BELEN - BETEITIVA       155.93 km
+ 13  BELEN - CERINZA         149.71 km
+ 14  BOAVITA_1 - CERINZA     149.65 km
+ 15  BOAVITA_2 - CERINZA     149.65 km
+
+================================================================================
+  RESULTADOS C&W - CAP 15
+================================================================================
+╒════════╤══════════════════════════════════════════════╤═════════╤═════════════╕
+│   Ruta │ Secuencia                                    │   Carga │ Distancia   │
+╞════════╪══════════════════════════════════════════════╪═════════╪═════════════╡
+│      1 │ TUNJA → ARCABUCO → BELEN → BOAVITA_2 → TUNJA │      14 │ 404.33 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      2 │ TUNJA → BOAVITA_1 → TUNJA                    │      15 │ 363.11 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      3 │ TUNJA → CAMPOHERMOSO → TUNJA                 │      13 │ 248.57 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      4 │ TUNJA → BRICEÑO → TUNJA                      │      12 │ 235.76 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      5 │ TUNJA → BETEITIVA → SOTAQUIRA → TUNJA        │      14 │ 220.36 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      6 │ TUNJA → BUENAVISTA → TUNJA                   │      10 │ 203.01 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      7 │ TUNJA → ALMEIDA → BOYACA → TUNJA             │      12 │ 198.83 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      8 │ TUNJA → CALDAS → TUNJA                       │       9 │ 174.62 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│      9 │ TUNJA → BUSBANZA → TUNJA                     │       9 │ 171.80 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│     10 │ TUNJA → AQUITANIA → TOCA → TUNJA             │      12 │ 165.52 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│     11 │ TUNJA → BERBEO → TUNJA                       │       9 │ 159.97 km   │
+├────────┼──────────────────────────────────────────────┼─────────┼─────────────┤
+│     12 │ TUNJA → CERINZA → TUNJA                      │       7 │ 150.24 km   │
+╘════════╧══════════════════════════════════════════════╧═════════╧═════════════╛
+
+  Distancia total: 2696.12 km
+  Número de rutas: 12
+
+ANÁLISIS DE EFICIENCIA:
+  • Distancia base (punto a punto): 3038.21 km
+  • Distancia optimizada (C&W):    2696.12 km
+  • Reducción absoluta:            342.09 km
+  • Porcentaje de ahorro:          11.26%
+[INFO] Trazando rutas viales con ORS para mapa_ors_1a...
+
+--- ESCENARIO 1.b (Capacidad: 20) ---
+
+Mejores 15 ahorros calculados:
+  #  Par de Nodos            Ahorro (S_ij)
+---  ----------------------  ---------------
+  1  BRICEÑO - BUENAVISTA    181.12 km
+  2  BUENAVISTA - CALDAS     174.31 km
+  3  BRICEÑO - CALDAS        163.72 km
+  4  ALMEIDA - CAMPOHERMOSO  161.64 km
+  5  BERBEO - CAMPOHERMOSO   160.89 km
+  6  BELEN - BOAVITA         160.55 km
+  7  BETEITIVA - BUSBANZA    160.03 km
+  8  BETEITIVA - BOAVITA     157.65 km
+  9  BELEN - BETEITIVA       155.93 km
+ 10  BELEN - CERINZA         149.71 km
+ 11  BOAVITA - CERINZA       149.65 km
+ 12  BETEITIVA - CERINZA     145.03 km
+ 13  BELEN - BUSBANZA        131.40 km
+ 14  BUSBANZA - CERINZA      131.35 km
+ 15  BOAVITA - BUSBANZA      131.34 km
+
+================================================================================
+  RESULTADOS C&W - CAP 20
+================================================================================
+╒════════╤═════════════════════════════════════════════╤═════════╤═════════════╕
+│   Ruta │ Secuencia                                   │   Carga │ Distancia   │
+╞════════╪═════════════════════════════════════════════╪═════════╪═════════════╡
+│      1 │ TUNJA → BOAVITA → TOCA → TUNJA              │      20 │ 377.21 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      2 │ TUNJA → ARCABUCO → BRICEÑO → TUNJA          │      15 │ 281.49 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      3 │ TUNJA → CAMPOHERMOSO → TUNJA                │      13 │ 248.57 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      4 │ TUNJA → AQUITANIA → BERBEO → TUNJA          │      19 │ 231.28 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      5 │ TUNJA → BETEITIVA → BUSBANZA → TUNJA        │      19 │ 217.54 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      6 │ TUNJA → BUENAVISTA → CALDAS → TUNJA         │      19 │ 203.18 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      7 │ TUNJA → ALMEIDA → BOYACA → TUNJA            │      12 │ 198.83 km   │
+├────────┼─────────────────────────────────────────────┼─────────┼─────────────┤
+│      8 │ TUNJA → CERINZA → BELEN → SOTAQUIRA → TUNJA │      19 │ 176.29 km   │
+╘════════╧═════════════════════════════════════════════╧═════════╧═════════════╛
+
+  Distancia total: 1934.39 km
+  Número de rutas: 8
+
+ANÁLISIS DE EFICIENCIA:
+  • Distancia base (punto a punto): 2675.09 km
+  • Distancia optimizada (C&W):    1934.39 km
+  • Reducción absoluta:            740.70 km
+  • Porcentaje de ahorro:          27.69%
+[INFO] Trazando rutas viales con ORS para mapa_ors_1b...
+
+
+████████████████████████████████████████████████████████████████████████████████
+█  COMPARACIÓN FINAL — IMPACTO DE LA ADAPTACIÓN DEL VEHÍCULO (MOTOR ORS)
+████████████████████████████████████████████████████████████████████████████████
+╒════════════════════╤═════════════╤═══════════════════╤═════════════╤════════════════════╕
+│ Escenario          │  Rutas C&W  │ Dist. Pto a Pto   │ Dist. C&W   │ Reducción vs 1.a   │
+╞════════════════════╪═════════════╪═══════════════════╪═════════════╪════════════════════╡
+│ Ítem 1.a (Cap. 15) │     12      │ 3038.21 km        │ 2696.12 km  │ —                  │
+├────────────────────┼─────────────┼───────────────────┼─────────────┼────────────────────┤
+│ Ítem 1.b (Cap. 20) │      8      │ 2675.09 km        │ 1934.39 km  │ -28.25%            │
+├────────────────────┼─────────────┼───────────────────┼─────────────┼────────────────────┤
+│ DIFERENCIA         │      4      │                   │ 761.73 km   │ 28.25%             │
+╘════════════════════╧═════════════╧═══════════════════╧═════════════╧════════════════════╛
+
+================================================================================
+  ANÁLISIS DE ASPECTOS ADICIONALES (REQUERIMIENTO TALLER)
+================================================================================
+El algoritmo de Clarke & Wright es eficiente pero omite factores reales:
+1. Ventanas de Tiempo: C&W no considera horarios de entrega.
+2. Tráfico Dinámico: Las distancias son estáticas (ORS Matrix).
+3. Restricciones de Conductor: Jornadas máximas y descansos.
+4. Tipos de Vehículo: Asume flota homogénea.
+
+MANEJO DE ESTOS ASPECTOS:
+- Implementar VRPTW (con ventanas de tiempo) mediante metaheurísticas.
+- Integrar APIs de tráfico en tiempo real para matrices dinámicas.
+- Modelar restricciones de jornada mediante programación por metas.
+================================================================================
+
+--- EJECUTANDO PUNTO 2 (VRPTW) ---
+[CW] Iniciando C&W para VRPTW...
+[CW] C&W terminado. Distancia: 930.12. Rutas: 12
+[PuLP] Construyendo modelo VRPTW (Total nodos: 101)...
+[PuLP] Modelo construido. Iniciando resolución (Tiempo límite: 60s)...
+[PuLP] Estado: Optimal
+[PuLP] Solución encontrada. Distancia (Objetivo): 828.94
+[INFO] Dashboard Premium ORS generado en: dashboard/index.html
+
+[OK] Proceso terminado. Abra dashboard/index.html

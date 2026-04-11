@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d7f39f4e577e6e613802eb0953f900e6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_d7f39f4e577e6e613802eb0953f900e6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d7f39f4e577e6e613802eb0953f900e6 = L.map(
+                "map_d7f39f4e577e6e613802eb0953f900e6",
+                {
+                    center: [5.5353, -73.3678],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0e30be3acc61b4a48e3fc24cc84e07d8 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0e30be3acc61b4a48e3fc24cc84e07d8.addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            var marker_581d0c5ce2360b82095ca9e5f9604045 = L.marker(
+                [5.5353, -73.3678],
+                {
+}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            var icon_19363852e96e11f9a96862bd8c310dfd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d25c480cea3e80448c892df3270b476 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ef2b0d13b4287cd3cd4716cbc41e072f = $(`<div id="html_ef2b0d13b4287cd3cd4716cbc41e072f" style="width: 100.0%; height: 100.0%;"><b>DEPÓSITO: TUNJA</b></div>`)[0];
+                popup_4d25c480cea3e80448c892df3270b476.setContent(html_ef2b0d13b4287cd3cd4716cbc41e072f);
+            
+        
+
+        marker_581d0c5ce2360b82095ca9e5f9604045.bindPopup(popup_4d25c480cea3e80448c892df3270b476)
+        ;
+
+        
+    
+    
+            marker_581d0c5ce2360b82095ca9e5f9604045.bindTooltip(
+                `<div>
+                     Depósito — Tunja
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_581d0c5ce2360b82095ca9e5f9604045.setIcon(icon_19363852e96e11f9a96862bd8c310dfd);
+            
+    
+            var circle_marker_e7e61031da43156cc0ccbd3d46d87aae = L.circleMarker(
+                [6.3315316, -72.5885679],
+                {"bubblingMouseEvents": true, "color": "#e41a1c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e41a1c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_b261758d3b9ddf9e4ba6ad01b9285de2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e16561fc66dd3a44976f430cbe82d42a = $(`<div id="html_e16561fc66dd3a44976f430cbe82d42a" style="width: 100.0%; height: 100.0%;"><b>BOAVITA</b><br>Demanda: 18 colchones</div>`)[0];
+                popup_b261758d3b9ddf9e4ba6ad01b9285de2.setContent(html_e16561fc66dd3a44976f430cbe82d42a);
+            
+        
+
+        circle_marker_e7e61031da43156cc0ccbd3d46d87aae.bindPopup(popup_b261758d3b9ddf9e4ba6ad01b9285de2)
+        ;
+
+        
+    
+    
+            circle_marker_e7e61031da43156cc0ccbd3d46d87aae.bindTooltip(
+                `<div>
+                     BOAVITA (Ruta 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a2fd6b7da695eb5a4c0076141f9daac7 = L.polyline(
+                [[5.5353, -73.3678], [6.3315316, -72.5885679], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#e41a1c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e41a1c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_a2fd6b7da695eb5a4c0076141f9daac7.bindTooltip(
+                `<div>
+                     Ruta 1 — Carga: 18 — Dist: 246.56 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3113357b7e2d4d3719a6b8e576521bdf = L.circleMarker(
+                [5.9103673, -72.8115618],
+                {"bubblingMouseEvents": true, "color": "#377eb8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#377eb8", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_3c9b7760492bdab310a3665f686d1e15 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c59ff2820d64f7a0232ffd5e41631ac = $(`<div id="html_0c59ff2820d64f7a0232ffd5e41631ac" style="width: 100.0%; height: 100.0%;"><b>BETEITIVA</b><br>Demanda: 10 colchones</div>`)[0];
+                popup_3c9b7760492bdab310a3665f686d1e15.setContent(html_0c59ff2820d64f7a0232ffd5e41631ac);
+            
+        
+
+        circle_marker_3113357b7e2d4d3719a6b8e576521bdf.bindPopup(popup_3c9b7760492bdab310a3665f686d1e15)
+        ;
+
+        
+    
+    
+            circle_marker_3113357b7e2d4d3719a6b8e576521bdf.bindTooltip(
+                `<div>
+                     BETEITIVA (Ruta 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2fbe1a351e024077e7bd3c904bbc045 = L.circleMarker(
+                [5.8305116, -72.885102],
+                {"bubblingMouseEvents": true, "color": "#377eb8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#377eb8", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_4be8654de1450c4fb26acb2799a41e61 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dba37bf9e3578e977ab7aaa1fa762513 = $(`<div id="html_dba37bf9e3578e977ab7aaa1fa762513" style="width: 100.0%; height: 100.0%;"><b>BUSBANZA</b><br>Demanda: 9 colchones</div>`)[0];
+                popup_4be8654de1450c4fb26acb2799a41e61.setContent(html_dba37bf9e3578e977ab7aaa1fa762513);
+            
+        
+
+        circle_marker_d2fbe1a351e024077e7bd3c904bbc045.bindPopup(popup_4be8654de1450c4fb26acb2799a41e61)
+        ;
+
+        
+    
+    
+            circle_marker_d2fbe1a351e024077e7bd3c904bbc045.bindTooltip(
+                `<div>
+                     BUSBANZA (Ruta 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9446e2ea78c9d52ac34596f791511250 = L.polyline(
+                [[5.5353, -73.3678], [5.9103673, -72.8115618], [5.8305116, -72.885102], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#377eb8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#377eb8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_9446e2ea78c9d52ac34596f791511250.bindTooltip(
+                `<div>
+                     Ruta 2 — Carga: 19 — Dist: 148.94 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8538cca67d6e7d083eea92195bc4bdf8 = L.circleMarker(
+                [4.9708902, -73.381223],
+                {"bubblingMouseEvents": true, "color": "#4daf4a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4daf4a", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_7addd8c3e5f6229cab0bcd91902d8eab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e99b0fc1f74f7c645544b79d82e88fc5 = $(`<div id="html_e99b0fc1f74f7c645544b79d82e88fc5" style="width: 100.0%; height: 100.0%;"><b>ALMEIDA</b><br>Demanda: 10 colchones</div>`)[0];
+                popup_7addd8c3e5f6229cab0bcd91902d8eab.setContent(html_e99b0fc1f74f7c645544b79d82e88fc5);
+            
+        
+
+        circle_marker_8538cca67d6e7d083eea92195bc4bdf8.bindPopup(popup_7addd8c3e5f6229cab0bcd91902d8eab)
+        ;
+
+        
+    
+    
+            circle_marker_8538cca67d6e7d083eea92195bc4bdf8.bindTooltip(
+                `<div>
+                     ALMEIDA (Ruta 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b80628062206e24de5a88558016d0eee = L.circleMarker(
+                [5.2269767, -73.1285471],
+                {"bubblingMouseEvents": true, "color": "#4daf4a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4daf4a", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_4d3d42b4fa09358fece917465014492d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9793cbfc061a20c3b4bbde9a74d4ee4f = $(`<div id="html_9793cbfc061a20c3b4bbde9a74d4ee4f" style="width: 100.0%; height: 100.0%;"><b>BERBEO</b><br>Demanda: 9 colchones</div>`)[0];
+                popup_4d3d42b4fa09358fece917465014492d.setContent(html_9793cbfc061a20c3b4bbde9a74d4ee4f);
+            
+        
+
+        circle_marker_b80628062206e24de5a88558016d0eee.bindPopup(popup_4d3d42b4fa09358fece917465014492d)
+        ;
+
+        
+    
+    
+            circle_marker_b80628062206e24de5a88558016d0eee.bindTooltip(
+                `<div>
+                     BERBEO (Ruta 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3f15f3666ca9c10c1b524a01bc273e23 = L.polyline(
+                [[5.5353, -73.3678], [4.9708902, -73.381223], [5.2269767, -73.1285471], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#4daf4a", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#4daf4a", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_3f15f3666ca9c10c1b524a01bc273e23.bindTooltip(
+                `<div>
+                     Ruta 3 — Carga: 19 — Dist: 145.46 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e24ed38a81d7253b24f19e6d7e30ee8c = L.circleMarker(
+                [5.9566149, -72.9515264],
+                {"bubblingMouseEvents": true, "color": "#984ea3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#984ea3", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_b06beb25d753923261d0e8d929a1c102 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8c8607bdd514fba3ef39f4be246c9354 = $(`<div id="html_8c8607bdd514fba3ef39f4be246c9354" style="width: 100.0%; height: 100.0%;"><b>CERINZA</b><br>Demanda: 7 colchones</div>`)[0];
+                popup_b06beb25d753923261d0e8d929a1c102.setContent(html_8c8607bdd514fba3ef39f4be246c9354);
+            
+        
+
+        circle_marker_e24ed38a81d7253b24f19e6d7e30ee8c.bindPopup(popup_b06beb25d753923261d0e8d929a1c102)
+        ;
+
+        
+    
+    
+            circle_marker_e24ed38a81d7253b24f19e6d7e30ee8c.bindTooltip(
+                `<div>
+                     CERINZA (Ruta 4)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dbac22e5fac26c780438c455e243ed64 = L.circleMarker(
+                [5.9894111, -72.9158388],
+                {"bubblingMouseEvents": true, "color": "#984ea3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#984ea3", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_bf1c5ce54c47bb8082e297ee330f9ea4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5c7c6a058d2432e3a6329a2793a7de6 = $(`<div id="html_c5c7c6a058d2432e3a6329a2793a7de6" style="width: 100.0%; height: 100.0%;"><b>BELEN</b><br>Demanda: 8 colchones</div>`)[0];
+                popup_bf1c5ce54c47bb8082e297ee330f9ea4.setContent(html_c5c7c6a058d2432e3a6329a2793a7de6);
+            
+        
+
+        circle_marker_dbac22e5fac26c780438c455e243ed64.bindPopup(popup_bf1c5ce54c47bb8082e297ee330f9ea4)
+        ;
+
+        
+    
+    
+            circle_marker_dbac22e5fac26c780438c455e243ed64.bindTooltip(
+                `<div>
+                     BELEN (Ruta 4)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e6302dd4ac750ae5d1089af053711da = L.circleMarker(
+                [5.7653249, -73.2491414],
+                {"bubblingMouseEvents": true, "color": "#984ea3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#984ea3", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_cd4fe06da51b71fd8d3bc34beb956ba2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_86348e71e44ec405e1eddff500e9beab = $(`<div id="html_86348e71e44ec405e1eddff500e9beab" style="width: 100.0%; height: 100.0%;"><b>SOTAQUIRA</b><br>Demanda: 4 colchones</div>`)[0];
+                popup_cd4fe06da51b71fd8d3bc34beb956ba2.setContent(html_86348e71e44ec405e1eddff500e9beab);
+            
+        
+
+        circle_marker_0e6302dd4ac750ae5d1089af053711da.bindPopup(popup_cd4fe06da51b71fd8d3bc34beb956ba2)
+        ;
+
+        
+    
+    
+            circle_marker_0e6302dd4ac750ae5d1089af053711da.bindTooltip(
+                `<div>
+                     SOTAQUIRA (Ruta 4)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a53070138eb2f888d1c789e8ee09615a = L.polyline(
+                [[5.5353, -73.3678], [5.9566149, -72.9515264], [5.9894111, -72.9158388], [5.7653249, -73.2491414], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#984ea3", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#984ea3", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_a53070138eb2f888d1c789e8ee09615a.bindTooltip(
+                `<div>
+                     Ruta 4 — Carga: 19 — Dist: 144.00 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43eb9218428843edf980bafff87bc0fd = L.circleMarker(
+                [5.7537683, -73.4401234],
+                {"bubblingMouseEvents": true, "color": "#ff7f00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_6c0252bfb993bd11164f7ea89632b426 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_defb6ecbb3a8bcc3a098a026f0e2b324 = $(`<div id="html_defb6ecbb3a8bcc3a098a026f0e2b324" style="width: 100.0%; height: 100.0%;"><b>ARCABUCO</b><br>Demanda: 3 colchones</div>`)[0];
+                popup_6c0252bfb993bd11164f7ea89632b426.setContent(html_defb6ecbb3a8bcc3a098a026f0e2b324);
+            
+        
+
+        circle_marker_43eb9218428843edf980bafff87bc0fd.bindPopup(popup_6c0252bfb993bd11164f7ea89632b426)
+        ;
+
+        
+    
+    
+            circle_marker_43eb9218428843edf980bafff87bc0fd.bindTooltip(
+                `<div>
+                     ARCABUCO (Ruta 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18a1830783942275e90668fb187c8fd5 = L.circleMarker(
+                [5.6900277, -73.924167],
+                {"bubblingMouseEvents": true, "color": "#ff7f00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f00", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_b7a769ea89ddc91edd2b5925db9e6790 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0279bcc840c136d8ec886f82b59c00e6 = $(`<div id="html_0279bcc840c136d8ec886f82b59c00e6" style="width: 100.0%; height: 100.0%;"><b>BRICEÑO</b><br>Demanda: 12 colchones</div>`)[0];
+                popup_b7a769ea89ddc91edd2b5925db9e6790.setContent(html_0279bcc840c136d8ec886f82b59c00e6);
+            
+        
+
+        circle_marker_18a1830783942275e90668fb187c8fd5.bindPopup(popup_b7a769ea89ddc91edd2b5925db9e6790)
+        ;
+
+        
+    
+    
+            circle_marker_18a1830783942275e90668fb187c8fd5.bindTooltip(
+                `<div>
+                     BRICEÑO (Ruta 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a1826d7d4d6a1fd33fc9311bc1b9e67d = L.polyline(
+                [[5.5353, -73.3678], [5.7537683, -73.4401234], [5.6900277, -73.924167], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#ff7f00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff7f00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_a1826d7d4d6a1fd33fc9311bc1b9e67d.bindTooltip(
+                `<div>
+                     Ruta 5 — Carga: 15 — Dist: 143.50 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01557fe13fb00d9b1f7f080f66099fe7 = L.circleMarker(
+                [5.5132649, -73.9450025],
+                {"bubblingMouseEvents": true, "color": "#a65628", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a65628", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_a97053ad5f24ea9631529459ff67eb69 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e292d52e83a064ebb4402430c21ead10 = $(`<div id="html_e292d52e83a064ebb4402430c21ead10" style="width: 100.0%; height: 100.0%;"><b>BUENAVISTA</b><br>Demanda: 10 colchones</div>`)[0];
+                popup_a97053ad5f24ea9631529459ff67eb69.setContent(html_e292d52e83a064ebb4402430c21ead10);
+            
+        
+
+        circle_marker_01557fe13fb00d9b1f7f080f66099fe7.bindPopup(popup_a97053ad5f24ea9631529459ff67eb69)
+        ;
+
+        
+    
+    
+            circle_marker_01557fe13fb00d9b1f7f080f66099fe7.bindTooltip(
+                `<div>
+                     BUENAVISTA (Ruta 6)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e509cde3a8420360773dbcab5c66020f = L.circleMarker(
+                [5.5545952, -73.866377],
+                {"bubblingMouseEvents": true, "color": "#a65628", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a65628", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_be72a143ae9088224a3721558058f633 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f44d592a3426894e064523cda106b69 = $(`<div id="html_2f44d592a3426894e064523cda106b69" style="width: 100.0%; height: 100.0%;"><b>CALDAS</b><br>Demanda: 9 colchones</div>`)[0];
+                popup_be72a143ae9088224a3721558058f633.setContent(html_2f44d592a3426894e064523cda106b69);
+            
+        
+
+        circle_marker_e509cde3a8420360773dbcab5c66020f.bindPopup(popup_be72a143ae9088224a3721558058f633)
+        ;
+
+        
+    
+    
+            circle_marker_e509cde3a8420360773dbcab5c66020f.bindTooltip(
+                `<div>
+                     CALDAS (Ruta 6)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3fe10c59386694a4c8164ab977d190c1 = L.polyline(
+                [[5.5353, -73.3678], [5.5132649, -73.9450025], [5.5545952, -73.866377], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#a65628", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#a65628", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_3fe10c59386694a4c8164ab977d190c1.bindTooltip(
+                `<div>
+                     Ruta 6 — Carga: 19 — Dist: 129.13 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1993cb9228053376cf17356f1382aa9d = L.circleMarker(
+                [5.4545163, -73.3645779],
+                {"bubblingMouseEvents": true, "color": "#f781bf", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f781bf", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_a7f928e81e9642afc14a2d69743cdd4c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2254edef4488a29f3ea4715c80ca1e6d = $(`<div id="html_2254edef4488a29f3ea4715c80ca1e6d" style="width: 100.0%; height: 100.0%;"><b>BOYACA</b><br>Demanda: 2 colchones</div>`)[0];
+                popup_a7f928e81e9642afc14a2d69743cdd4c.setContent(html_2254edef4488a29f3ea4715c80ca1e6d);
+            
+        
+
+        circle_marker_1993cb9228053376cf17356f1382aa9d.bindPopup(popup_a7f928e81e9642afc14a2d69743cdd4c)
+        ;
+
+        
+    
+    
+            circle_marker_1993cb9228053376cf17356f1382aa9d.bindTooltip(
+                `<div>
+                     BOYACA (Ruta 7)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa7ec196ffb0ef043686c90d1d9b010a = L.circleMarker(
+                [5.0310512, -73.105157],
+                {"bubblingMouseEvents": true, "color": "#f781bf", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f781bf", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_63a39df1d4463a0c6c76aaeef75ecd2c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8db86d16111c46dddb95f3918a165d95 = $(`<div id="html_8db86d16111c46dddb95f3918a165d95" style="width: 100.0%; height: 100.0%;"><b>CAMPOHERMOSO</b><br>Demanda: 13 colchones</div>`)[0];
+                popup_63a39df1d4463a0c6c76aaeef75ecd2c.setContent(html_8db86d16111c46dddb95f3918a165d95);
+            
+        
+
+        circle_marker_fa7ec196ffb0ef043686c90d1d9b010a.bindPopup(popup_63a39df1d4463a0c6c76aaeef75ecd2c)
+        ;
+
+        
+    
+    
+            circle_marker_fa7ec196ffb0ef043686c90d1d9b010a.bindTooltip(
+                `<div>
+                     CAMPOHERMOSO (Ruta 7)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8bd70b62b2218487f06d1f671491ee30 = L.polyline(
+                [[5.5353, -73.3678], [5.4545163, -73.3645779], [5.0310512, -73.105157], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#f781bf", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f781bf", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_8bd70b62b2218487f06d1f671491ee30.bindTooltip(
+                `<div>
+                     Ruta 7 — Carga: 15 — Dist: 126.80 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73a528460fea316bafba401f14b1deb1 = L.circleMarker(
+                [5.5197241, -72.8893478],
+                {"bubblingMouseEvents": true, "color": "#999999", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#999999", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_b9d99db8d70ae7d855e0804dc808b2c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_08644ba4fa4f27507c76202f2bd2a95f = $(`<div id="html_08644ba4fa4f27507c76202f2bd2a95f" style="width: 100.0%; height: 100.0%;"><b>AQUITANIA</b><br>Demanda: 10 colchones</div>`)[0];
+                popup_b9d99db8d70ae7d855e0804dc808b2c5.setContent(html_08644ba4fa4f27507c76202f2bd2a95f);
+            
+        
+
+        circle_marker_73a528460fea316bafba401f14b1deb1.bindPopup(popup_b9d99db8d70ae7d855e0804dc808b2c5)
+        ;
+
+        
+    
+    
+            circle_marker_73a528460fea316bafba401f14b1deb1.bindTooltip(
+                `<div>
+                     AQUITANIA (Ruta 8)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d14f19374d1c22abc63bcd90daaf6b91 = L.circleMarker(
+                [5.5664117, -73.1902004],
+                {"bubblingMouseEvents": true, "color": "#999999", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#999999", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+        var popup_1922850e8a8ff7c94472c0b1b6c10dc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff58f587fe0c3ea59ba0da3fde28d1dc = $(`<div id="html_ff58f587fe0c3ea59ba0da3fde28d1dc" style="width: 100.0%; height: 100.0%;"><b>TOCA</b><br>Demanda: 2 colchones</div>`)[0];
+                popup_1922850e8a8ff7c94472c0b1b6c10dc9.setContent(html_ff58f587fe0c3ea59ba0da3fde28d1dc);
+            
+        
+
+        circle_marker_d14f19374d1c22abc63bcd90daaf6b91.bindPopup(popup_1922850e8a8ff7c94472c0b1b6c10dc9)
+        ;
+
+        
+    
+    
+            circle_marker_d14f19374d1c22abc63bcd90daaf6b91.bindTooltip(
+                `<div>
+                     TOCA (Ruta 8)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_96940f096da4f0c44a04d4aeb6f10edd = L.polyline(
+                [[5.5353, -73.3678], [5.5197241, -72.8893478], [5.5664117, -73.1902004], [5.5353, -73.3678]],
+                {"bubblingMouseEvents": true, "color": "#999999", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#999999", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_d7f39f4e577e6e613802eb0953f900e6);
+        
+    
+            poly_line_96940f096da4f0c44a04d4aeb6f10edd.bindTooltip(
+                `<div>
+                     Ruta 8 — Carga: 12 — Dist: 106.75 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

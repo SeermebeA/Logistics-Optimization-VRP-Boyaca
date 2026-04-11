@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"><title>Dashboard Logística Boyacá | Motor ORS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #1e3a5f; --accent: #38b2ac; --bg: #0f172a; --card: #1e293b; 
+            --text: #e2e8f0; --text-muted: #94a3b8; --border: #334155; --success: #48bb78;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+        header { 
+            background: linear-gradient(135deg, #1a202c 0%, #1e3a5f 100%); 
+            padding: 3rem 2rem; text-align: center; border-bottom: 4px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        header h1 { margin: 0; font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; }
+        header h1 span { color: var(--accent); }
+        header p { margin-top: 0.5rem; color: var(--text-muted); font-size: 1.1rem; }
+        
+        .tabs { 
+            display: flex; justify-content: center; background: #1a202c; 
+            border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .tab-btn { 
+            padding: 1.2rem 2.5rem; border: none; background: transparent; 
+            color: var(--text-muted); cursor: pointer; font-weight: 700; 
+            transition: all 0.3s ease; border-bottom: 3px solid transparent;
+            font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,178,172,0.05); }
+        
+        .tab-content { display: none; padding: 3rem 2rem; max-width: 1400px; margin: 0 auto; animation: fadeIn 0.5s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .section-title { font-size: 1.8rem; font-weight: 700; border-left: 5px solid var(--accent); padding-left: 1rem; margin: 2rem 0 1.5rem; }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .metric-card { 
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px; 
+            padding: 2rem; text-align: center; transition: transform 0.3s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .metric-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .metric-card .val { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; }
+        .metric-card .label { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+        
+        .visual-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; margin: 2rem 0; }
+        .map-container { border-radius: 16px; overflow: hidden; border: 2px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .map-frame { width: 100%; height: 600px; border: none; }
+        .plot-box img { width: 100%; border-radius: 16px; border: 1px solid var(--border); filter: brightness(0.9); transition: 0.3s; }
+        .plot-box img:hover { filter: brightness(1); }
+        
+        .table-container { background: var(--card); border-radius: 16px; border: 1px solid var(--border); overflow-x: auto; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: rgba(30, 58, 95, 0.5); padding: 1.2rem 1rem; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--accent); border-bottom: 2px solid var(--border); }
+        td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        tr:hover { background: rgba(255,255,255,0.03); }
+        tr:last-child td { border-bottom: none; }
+        
+        .efficiency-card { 
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+            padding: 2rem; border-radius: 16px; border: 1px solid var(--accent);
+            margin-bottom: 2rem;
+        }
+        
+        .theory-box { background: var(--card); padding: 2rem; border-radius: 16px; border-left: 5px solid var(--accent); margin-bottom: 2rem; }
+        code { font-family: 'JetBrains Mono', monospace; background: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; border-radius: 4px; color: #f687b3; }
+        
+        .highlight-box { 
+            background: rgba(56,178,172,0.1); border: 2px dashed var(--accent); 
+            padding: 2.5rem; border-radius: 20px; text-align: center; margin: 3rem 0;
+        }
+
+        .method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .step-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 1.5rem; border-radius: 12px; }
+        .step-num { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; }
+
+        @media (max-width: 1024px) { .visual-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tarea 2</h1>
+        <p>Modelos de Optimización Avanzada</p>
+    </header>
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 't1a')">📍 CAP. 15</button>
+        <button class="tab-btn" onclick="openTab(event, 't1b')">🔧 CAP. 20</button>
+        <button class="tab-btn" onclick="openTab(event, 'tcomp')">📊 COMPARACIÓN</button>
+        <button class="tab-btn" onclick="openTab(event, 'tvrp')">⏱️ VRPTW</button>
+    </nav>
+
+    <!-- ESCENARIO 1.A -->
+    <div id="t1a" class="tab-content active">
+        <h2 class="section-title">Escenario 1.a — Capacidad Original (15 Unidades)</h2>
+        
+        <div class="theory-box">
+            <h3>Contexto del Problema</h3>
+            <p>Don Clark, conductor de <b>Colchones "El Buen Dormir"</b>, ha realizado tradicionalmente entregas "pueblo por pueblo" (viajes de ida y vuelta), lo cual genera altos costos. A continuación se presenta la propuesta de ruteo agrupado usando la capacidad actual de 15 colchones.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="metric-card"><div class="val">12</div><div class="label">Rutas Generadas</div></div>
+            <div class="metric-card"><div class="val">2696.1 km</div><div class="label">Distancia Optimizada</div></div>
+            <div class="metric-card"><div class="val">3038.2 km</div><div class="label">Distancia Base (Pto a Pto)</div></div>
+            <div class="metric-card"><div class="val" style="color:var(--success)">11.3%</div><div class="label">Reducción de Costos</div></div>
+        </div>
+
+        <div class="efficiency-card">
+            <h3 style="margin-top:0; color:var(--accent);">Análisis Comparativo de Soluciones (1.a)</h3>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Estrategia</th><th>Distancia Total</th><th>Reducción (%)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Solución punto a punto (actual)</td><td>3038.21 km</td><td>—</td></tr>
+                        <tr><td>Solución C&W (propuesta)</td><td>2696.12 km</td><td>11.26%</td></tr>
+                        <tr style="background:rgba(72,187,120,0.15); font-weight:800; color:var(--success);">
+                            <td>AHORRO OBTENIDO</td><td>342.09 km</td><td>11.26%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="visual-grid">
+            <div class="map-container"><iframe class="map-frame" src="../output/maps/mapa_ors_1a.html"></iframe></div>
+            <div class="plot-box"><img src="../output/plots/rutas_ors_1a.png"></div>
+        </div>
+
+        <h3 class="section-title">Detalle de Rutas Generadas</h3>
+        <div class="table-container">
+            <table><thead><tr><th>Ruta</th><th>Secuencia Logística</th><th>Carga</th><th>Distancia</th></tr></thead><tbody><tr><td>1</td><td>TUNJA → ARCABUCO → BELEN → BOAVITA_2 → TUNJA</td><td>14</td><td>404.33 km</td></tr><tr><td>2</td><td>TUNJA → BOAVITA_1 → TUNJA</td><td>15</td><td>363.11 km</td></tr><tr><td>3</td><td>TUNJA → CAMPOHERMOSO → TUNJA</td><td>13</td><td>248.57 km</td></tr><tr><td>4</td><td>TUNJA → BRICEÑO → TUNJA</td><td>12</td><td>235.76 km</td></tr><tr><td>5</td><td>TUNJA → BETEITIVA → SOTAQUIRA → TUNJA</td><td>14</td><td>220.36 km</td></tr><tr><td>6</td><td>TUNJA → BUENAVISTA → TUNJA</td><td>10</td><td>203.01 km</td></tr><tr><td>7</td><td>TUNJA → ALMEIDA → BOYACA → TUNJA</td><td>12</td><td>198.83 km</td></tr><tr><td>8</td><td>TUNJA → CALDAS → TUNJA</td><td>9</td><td>174.62 km</td></tr><tr><td>9</td><td>TUNJA → BUSBANZA → TUNJA</td><td>9</td><td>171.80 km</td></tr><tr><td>10</td><td>TUNJA → AQUITANIA → TOCA → TUNJA</td><td>12</td><td>165.52 km</td></tr><tr><td>11</td><td>TUNJA → BERBEO → TUNJA</td><td>9</td><td>159.97 km</td></tr><tr><td>12</td><td>TUNJA → CERINZA → TUNJA</td><td>7</td><td>150.24 km</td></tr></tbody></table>
+        </div>
+    </div>
+
+    <!-- ESCENARIO 1.B -->
+    <div id="t1b" class="tab-content">
+        <h2 class="section-title">Escenario 1.b — Capacidad Ampliada (20 Unidades)</h2>
+        <div class="info-grid">
+            <div class="metric-card"><div class="val">8</div><div class="label">Rutas Generadas</div></div>
+            <div class="metric-card"><div class="val">1934.4 km</div><div class="label">Distancia Optimizada</div></div>
+            <div class="metric-card"><div class="val">2675.1 km</div><div class="label">Distancia Base (Pto a Pto)</div></div>
+            <div class="metric-card"><div class="val" style="color:var(--success)">27.7%</div><div class="label">Reducción de Costos</div></div>
+        </div>
+
+        <div class="efficiency-card">
+            <h3 style="margin-top:0; color:var(--accent);">Análisis Comparativo de Soluciones (1.b)</h3>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Estrategia</th><th>Distancia Total</th><th>Reducción (%)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Solución punto a punto (actual)</td><td>2675.09 km</td><td>—</td></tr>
+                        <tr><td>Solución C&W (propuesta)</td><td>1934.39 km</td><td>27.69%</td></tr>
+                        <tr style="background:rgba(72,187,120,0.15); font-weight:800; color:var(--success);">
+                            <td>AHORRO OBTENIDO</td><td>740.70 km</td><td>27.69%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="visual-grid">
+            <div class="map-container"><iframe class="map-frame" src="../output/maps/mapa_ors_1b.html"></iframe></div>
+            <div class="plot-box"><img src="../output/plots/rutas_ors_1b.png"></div>
+        </div>
+
+        <h3 class="section-title">Detalle de Rutas Generadas</h3>
+        <div class="table-container">
+            <table><thead><tr><th>Ruta</th><th>Secuencia Logística</th><th>Carga</th><th>Distancia</th></tr></thead><tbody><tr><td>1</td><td>TUNJA → BOAVITA → TOCA → TUNJA</td><td>20</td><td>377.21 km</td></tr><tr><td>2</td><td>TUNJA → ARCABUCO → BRICEÑO → TUNJA</td><td>15</td><td>281.49 km</td></tr><tr><td>3</td><td>TUNJA → CAMPOHERMOSO → TUNJA</td><td>13</td><td>248.57 km</td></tr><tr><td>4</td><td>TUNJA → AQUITANIA → BERBEO → TUNJA</td><td>19</td><td>231.28 km</td></tr><tr><td>5</td><td>TUNJA → BETEITIVA → BUSBANZA → TUNJA</td><td>19</td><td>217.54 km</td></tr><tr><td>6</td><td>TUNJA → BUENAVISTA → CALDAS → TUNJA</td><td>19</td><td>203.18 km</td></tr><tr><td>7</td><td>TUNJA → ALMEIDA → BOYACA → TUNJA</td><td>12</td><td>198.83 km</td></tr><tr><td>8</td><td>TUNJA → CERINZA → BELEN → SOTAQUIRA → TUNJA</td><td>19</td><td>176.29 km</td></tr></tbody></table>
+        </div>
+    </div>
+
+    <!-- COMPARACIÓN -->
+    <div id="tcomp" class="tab-content">
+        <h2 class="section-title">Impacto de la Adaptación del Vehículo</h2>
+        <div class="highlight-box">
+            <div style="font-size:4rem; font-weight:800; color:var(--accent);">↓ 28.3%</div>
+            <div style="font-size:1.5rem; margin-top:0.5rem; font-weight:600;">Ahorro Adicional en Combustible y Tiempo</div>
+            <p style="color:var(--text-muted); max-width:600px; margin: 1rem auto;">Al ampliar la capacidad de 15 a 20 colchones, se optimiza la consolidación de carga, reduciendo la distancia total recorrida en el sistema.</p>
+        </div>
+
+        <h3 class="section-title">Comparación Final de Escenarios</h3>
+        <div class="table-container">
+            <table style="text-align:center;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;">Escenario</th>
+                        <th>Rutas C&W</th>
+                        <th>Dist. Pto a Pto</th>
+                        <th>Dist. C&W</th>
+                        <th>Reducción vs 1.a</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;">Ítem 1.a (Cap. 15)</td>
+                        <td>12</td>
+                        <td>3038.21 km</td>
+                        <td>2696.12 km</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left;">Ítem 1.b (Cap. 20)</td>
+                        <td>8</td>
+                        <td>2675.09 km</td>
+                        <td>1934.39 km</td>
+                        <td>-28.25%</td>
+                    </tr>
+                    <tr style="background:rgba(56,178,172,0.15); font-weight:800;">
+                        <td style="text-align:left;">DIFERENCIA</td>
+                        <td>4</td>
+                        <td></td>
+                        <td>761.73 km</td>
+                        <td>28.25%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-grid" style="margin-top:3rem;">
+            <div class="metric-card">
+                <h3 style="color:var(--accent);">Factores no considerados por C&W</h3>
+                <p style="text-align:left; font-size:0.85rem;">
+                    • <b>Ventanas de Tiempo:</b> El algoritmo ignora horarios específicos de recepción.<br>
+                    • <b>Tráfico Dinámico:</b> No considera variaciones de velocidad por congestión.<br>
+                    • <b>Jornada Laboral:</b> No incluye periodos de descanso obligatorios.<br>
+                    • <b>Flota Heterogénea:</b> Asume que todos los vehículos son iguales.
+                </p>
+            </div>
+            <div class="metric-card">
+                <h3 style="color:var(--accent);">Gestión y Manejo</h3>
+                <p style="text-align:left; font-size:0.85rem;">
+                    • <b>Evolución a VRPTW:</b> Usar solvers exactos o metaheurísticas (ALNS) para tiempo.<br>
+                    • <b>APIs de Tiempo Real:</b> Integrar matrices de tráfico dinámicas (Google/HERE).<br>
+                    • <b>Telemetría:</b> Ajuste dinámico de rutas basado en la posición real GPS.<br>
+                    • <b>Modelado de Costos:</b> Incluir costos fijos por salida de camión.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VRPTW -->
+    <div id="tvrp" class="tab-content">
+        <h2 class="section-title">Punto 2: Vehicle Routing Problem with Time Windows (VRPTW)</h2>
+        <p style="margin-bottom:2rem;">Comparativa entre soluciones heurísticas (C&W) y exactas (PuLP/Gurobi) para el dataset de 100 nodos con ventanas de tiempo.</p>
+        
+        <div class="vertical-sections" style="display: flex; flex-direction: column; gap: 3rem;">
+            <!-- C&W -->
+            <div class="metric-card" style="text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                <div>
+                    <div class="val" style="color:#ed8936">Heurística C&W</div>
+                    <div class="label">Tiempo: 0.830 s</div>
+                    <p style="margin-top:1rem; font-weight:700; font-size: 1.5rem;">Distancia: 930.12 km</p>
+                    <p style="color:var(--text-muted); margin-top: 1rem;">La heurística de Clarke & Wright ofrece una solución rápida pero subóptima, útil como punto de partida para métodos más complejos.</p>
+                </div>
+                <div style="background: var(--border); padding: 1rem; border-radius: 12px;">
+                    <img src="../output/plots/vrptw_cw.png" style="width:100%; border-radius:8px; display: block;">
+                </div>
+            </div>
+
+            <!-- PuLP -->
+            <div class="metric-card" style="text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                <div>
+                    <div class="val" style="color:var(--success)">Exacto PuLP (CBC)</div>
+                    <div class="label">Tiempo: 7.549 s</div>
+                    <p style="margin-top:1rem; font-weight:700; font-size: 1.5rem;">Distancia: 828.94 km</p>
+                    <p style="color:var(--text-muted); margin-top: 1rem;">Resolución exacta mediante el solver CBC de código abierto. Logra reducir significativamente la distancia total al respetar todas las restricciones.</p>
+                </div>
+                <div style="background: var(--border); padding: 1rem; border-radius: 12px;">
+                    <img src="../output/plots/vrptw_pulp.png" style="width:100%; border-radius:8px; display: block;">
+                </div>
+            </div>
+
+            <!-- Gurobi -->
+            <div class="metric-card" style="text-align: left;">
+                <div class="val" style="color:#4299e1">Exacto Gurobi (NEOS)</div>
+                <div class="label">Tiempo: 3.0 s | Distancia: 828.94 km</div>
+                
+                <div style="margin-top:2rem; background: #000; color: #0f0; font-family: 'JetBrains Mono', monospace; padding: 1.5rem; border-radius: 12px; font-size: 0.8rem; max-height: 400px; overflow-y: auto; border: 1px solid #333;">
+                    <pre style="margin: 0; white-space: pre-wrap;">*************************************************************
+
+   NEOS Server Version 6.0
+   Job#     : 18670281
+   Password : LOAKhNJF
+   User     : Seermebe
+   Solver   : lp:Gurobi:AMPL
+   Start    : 2026-04-07 23:45:35
+   End      : 2026-04-07 23:45:38
+   Host     : prod-sub-1.neos-server.org
+
+   Disclaimer:
+
+   This information is provided without any express or
+   implied warranty. In particular, there is no warranty
+   of any kind concerning the fitness of this
+   information for any particular purpose.
+
+   Announcements:
+*************************************************************
+You are using the solver gurobi_ampl.
+Checking ampl.mod for gurobi_options...
+Executing AMPL.
+processing data.
+processing commands.
+Executing on prod-exec-1.neos-server.org
+
+Presolve eliminates 15012 constraints and 5705 variables.
+Adjusted problem:
+4698 variables:
+        4498 binary variables
+        200 linear variables
+5595 constraints, all linear; 25298 nonzeros
+        190 equality constraints
+        5405 inequality constraints
+1 linear objective; 4498 nonzeros.
+
+Setting $presolve_inteps >= 1.4e-06 could change presolve results.
+
+Gurobi 13.0.0:   tech:threads = 4
+Gurobi 13.0.0: optimal solution; objective 828.9368669
+330 simplex iterations
+1 branching node
+absmipgap=0.0660136, relmipgap=7.96364e-05</pre>
+                </div>
+                <p style="margin-top:1rem; color:var(--text-muted); font-size: 0.9rem;">Log original del servidor NEOS confirmando la solución óptima mediante Gurobi 13.0.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <footer style="text-align:center; padding:5rem 2rem; color:var(--text-muted); border-top:1px solid var(--border); margin-top:5rem;">
+        <p>Dashboard Premium Logística — Modelos de Optimización Avanzada | Maestría</p>
+        <p style="font-size:0.8rem;">Motor: OpenRouteService API (Matrix & Directions)</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
